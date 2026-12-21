@@ -146,3 +146,51 @@ button.rdo-cont:hover { box-shadow: 0 4px 12px rgba(15, 23, 42, .18); }
 .rdo-presenca:empty { display: none; }
 .rdo-presenca__av { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-left: -6px; border: 2px solid #fff; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .02em; cursor: default; box-shadow: 0 1px 2px rgba(15,23,42,.25); }
 .rdo-presenca__mais { background: #475569; }
+
+/* ---- v1.4.0: tela de entrada no padrao do Controle de Efetivo (21/12/2026) ----
+   Cartao enxuto: logo, titulo, situacao, "Nivel de acesso" e "Deslize para entrar". */
+.ctc-landing { background: linear-gradient(160deg, var(--ctc-brand-900) 0%, var(--ctc-brand-950) 100%); }
+.ctc-landing__card { border-radius: 20px; box-shadow: 0 24px 60px rgba(15, 23, 42, .40); }
+.ctc-landing__logo { background: transparent; }
+.ctc-landing__logo img { max-height: 64px; max-width: 240px; }
+.ctc-landing__card--enxuto { max-width: 400px; padding: 28px 28px 24px; margin: auto; }
+.ctc-landing__card--enxuto > * + * { margin-top: 14px; }
+.ctc-landing__card--enxuto .ctc-landing__brand { margin-bottom: 2px; }
+.ctc-landing__card--enxuto .ctc-landing__status { text-align: center; }
+.ctc-landing__status[hidden] { display: none; }
+/* Nivel de acesso: 3 cartoes com icone */
+.csd-nivel { margin-top: var(--ctc-sp-2); }
+.csd-nivel__rotulo { margin-bottom: 6px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ctc-color-text-muted); }
+.csd-nivel__grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.csd-nivel__op { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px 10px; border: 1.5px solid var(--ctc-color-border); border-radius: 14px; background: #fff; font: inherit; text-align: center; cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s, transform .15s; }
+.csd-nivel__op:hover:not(:disabled) { border-color: #94a3b8; transform: translateY(-1px); }
+.csd-nivel__op:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.csd-nivel__op b { font-size: 12.5px; color: var(--ctc-color-text-strong); }
+.csd-nivel__op small { font-size: 10.5px; line-height: 1.2; color: var(--ctc-color-text-muted); }
+.csd-nivel__op.is-sel { border-color: #1e3a5f; background: #f8fbff; box-shadow: 0 0 0 3px rgba(30, 58, 95, .12); }
+.csd-nivel__op:disabled { opacity: .4; cursor: not-allowed; }
+.csd-nivel__ok { position: absolute; top: 5px; right: 5px; display: none; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #16a34a; color: #fff; }
+.csd-nivel__op.is-sel .csd-nivel__ok { display: grid; }
+.csd-nivel.is-vazio .csd-nivel__op:not(:disabled) { border-style: dashed; }
+.csd-acesso__ico { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; flex: none; }
+.csd-acesso__ico--azul { background: #E6F1FB; color: #185FA5; }
+.csd-acesso__ico--ambar { background: #FAEEDA; color: #854F0B; }
+.csd-acesso__ico--roxo { background: #EEEDFE; color: #534AB7; }
+/* Deslize para entrar (modelo Azul CTC): trilho marinho, bolinha amarela, mola ao soltar antes do fim */
+.csd-entrar { margin-top: var(--ctc-sp-2); }
+.csd-dz { --csd-dz-h: 54px; --csd-dz-pad: 5px; position: relative; height: var(--csd-dz-h); overflow: hidden; border-radius: 999px; background: #1e3a5f; box-shadow: inset 0 2px 8px rgba(0, 0, 0, .35); user-select: none; touch-action: none; }
+.csd-dz__fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; background: linear-gradient(90deg, #2c5282, #3b6aa8); }
+.csd-dz__txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding-left: var(--csd-dz-h); font-weight: 600; font-size: 15px; pointer-events: none; background-image: linear-gradient(90deg, #cbd5e1 0%, #cbd5e1 40%, #fbbf24 50%, #cbd5e1 60%, #cbd5e1 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: csd-dz-brilho 2.2s linear infinite; }
+@keyframes csd-dz-brilho { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.csd-dz__knob { position: absolute; top: var(--csd-dz-pad); left: var(--csd-dz-pad); display: grid; place-items: center; width: calc(var(--csd-dz-h) - 2 * var(--csd-dz-pad)); height: calc(var(--csd-dz-h) - 2 * var(--csd-dz-pad)); padding: 0; border: 0; border-radius: 50%; background: #fbbf24; color: #1e3a5f; box-shadow: 0 3px 12px rgba(0, 0, 0, .35); cursor: grab; outline-offset: 3px; }
+.csd-dz__knob:active { cursor: grabbing; }
+.csd-dz.is-mola .csd-dz__knob, .csd-dz.is-mola .csd-dz__fill { transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), width .55s cubic-bezier(.34, 1.56, .64, 1); }
+.csd-dz.is-ok .csd-dz__fill { width: 100% !important; background: #16a34a; }
+.csd-dz.is-ok .csd-dz__txt { color: #fff; background: none; animation: none; }
+.csd-dz.is-off { opacity: .45; }
+.csd-dz.is-off .csd-dz__knob { cursor: not-allowed; }
+@media (max-width: 480px) { .csd-dz__txt { font-size: 13px; padding-left: calc(var(--csd-dz-h) - 4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .csd-nivel__op { transition: none; } .csd-nivel__op:hover:not(:disabled) { transform: none; }
+  .csd-dz__txt { animation: none; } .csd-dz.is-mola .csd-dz__knob, .csd-dz.is-mola .csd-dz__fill { transition: none; }
+}
