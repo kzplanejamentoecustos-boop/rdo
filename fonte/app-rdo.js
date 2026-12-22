@@ -7,6 +7,7 @@
    (CTC App Standard 1.7 + acesso-kz.js do Portal KZ): visual do Controle de
    Custos, login do Portal KZ e nuvem por obra.
 
+   1.5.0: entrada mais discreta; links de Privacidade e Termos abaixo do deslize (deslizar = aceite);
    1.4.0: tela de entrada no padrao do Controle de Efetivo (21/12/2026): cartao com a logo completa da CSD,
           titulo, linha de situacao (verde com a obra aberta pelo login do Portal KZ; escondida antes),
           "Nivel de acesso" em 3 cartoes (Visualizador / Controlador / Administrador; na 1a vez vazio e o
@@ -79,7 +80,7 @@
    00. CONFIGURACAO, ACESSO E ESTADO
    ========================================================================== */
 
-const VERSAO_RDO = '1.4.0';
+const VERSAO_RDO = '1.5.0';
 const NOME_CONTROLE_KZ = 'RDO — Relatório Diário de Obra';
 const LINK_CONTROLE_KZ = 'rdo';            // trecho do link do controle cadastrado no Portal (…/rdo/)
 const MARCA = { logo: 'CTC', titulo: 'RDO — Relatório Diário de Obra' };
@@ -2585,6 +2586,7 @@ const telaEntrada = (() => {
       return;
     }
     estado.perfil = perfilEscolhido;
+    _pvAceitoSessao = true;   // deslizar = aceite
     exigirAceitePrivacidade(() => abrirAplicativo());
   }
 
@@ -2639,6 +2641,11 @@ const telaEntrada = (() => {
     modal.abrir();
   }
 
+  /* Deslizar vale como aceite do Aviso de Privacidade e dos Termos de Uso; quem quiser ler abre pelos links */
+  const elTermos = h('div', { class: 'csd-termos' }, 'Ao deslizar, você aceita o ',
+    h('button', { type: 'button', onClick: () => abrirPrivacidade({ aba: 0 }) }, 'Aviso de Privacidade'), ' e os ',
+    h('button', { type: 'button', onClick: () => abrirPrivacidade({ aba: 1 }) }, 'Termos de Uso'), '.');
+
   const elemento = h('div', { class: 'ctc-landing' },
     h('div', { class: 'ctc-landing__card ctc-landing__card--enxuto rdo-entrada', title: `RDO v${VERSAO_RDO}` },
       h('div', { class: 'ctc-landing__brand' },
@@ -2646,7 +2653,8 @@ const telaEntrada = (() => {
         h('h1', { class: 'ctc-landing__title' }, MARCA.titulo)),
       status,
       caixaAcesso,
-      vagaEntrar));
+      vagaEntrar,
+      elTermos));
   atualizar();
   return {
     mostrar: () => { atualizar(); montarDeslizarEntrar(); document.body.append(elemento); },

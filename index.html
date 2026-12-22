@@ -2798,6 +2798,22 @@ button.rdo-cont:hover { box-shadow: 0 4px 12px rgba(15, 23, 42, .18); }
   .csd-dz__txt { animation: none; } .csd-dz.is-mola .csd-dz__knob, .csd-dz.is-mola .csd-dz__fill { transition: none; }
 }
 
+/* Entrada discreta (Modelo B, 22/12/2026): linha da base cinza com ponto verde, deslize so com contorno e a frase
+   com os links de Privacidade e Termos. So dentro da entrada (.csd-entrar); outros deslizes do controle nao mudam. */
+.ctc-landing .ctc-landing__card--enxuto .ctc-landing__status.is-loaded { font-size: 11.5px; font-weight: 400; color: #64748b; }
+.ctc-landing .ctc-landing__card--enxuto .ctc-landing__status.is-loaded::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; border-radius: 50%; background: #22c55e; vertical-align: 1px; }
+.csd-entrar .csd-dz { --csd-dz-h: 40px; --csd-dz-pad: 3px; box-sizing: border-box; background: #fff; border: 1px solid #cbd5e1; box-shadow: none; }
+.csd-entrar .csd-dz__fill { background: #e8eef6; }
+.csd-entrar .csd-dz__txt { font-size: 13px; font-weight: 500; background: none; color: #64748b; animation: none; }
+.csd-entrar .csd-dz__knob { width: 32px; height: 32px; background: #1e3a5f; color: #fff; box-shadow: none; }
+.csd-entrar .csd-dz__knob svg { width: 16px; height: 16px; }
+.csd-entrar .csd-dz.is-ok { border-color: #16a34a; }
+.csd-entrar .csd-dz.is-ok .csd-dz__fill, .csd-entrar .csd-dz.is-ok .csd-dz__knob { background: #16a34a; }
+.csd-entrar .csd-dz.is-ok .csd-dz__txt { color: #fff; }
+.csd-termos { font-size: 11px; line-height: 17px; color: #64748b; text-align: center; }
+.csd-termos button { padding: 0; border: 0; background: none; font: inherit; color: #1e3a5f; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.csd-termos button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; border-radius: 3px; }
+
 </style>
 </head>
 <body>
@@ -7959,6 +7975,7 @@ return { iniciarFirebase, observarLogin, sair, entrar, usuarioAtual, carregarPer
    (CTC App Standard 1.7 + acesso-kz.js do Portal KZ): visual do Controle de
    Custos, login do Portal KZ e nuvem por obra.
 
+   1.5.0: entrada mais discreta; links de Privacidade e Termos abaixo do deslize (deslizar = aceite);
    1.4.0: tela de entrada no padrao do Controle de Efetivo (21/12/2026): cartao com a logo completa da CSD,
           titulo, linha de situacao (verde com a obra aberta pelo login do Portal KZ; escondida antes),
           "Nivel de acesso" em 3 cartoes (Visualizador / Controlador / Administrador; na 1a vez vazio e o
@@ -8031,7 +8048,7 @@ return { iniciarFirebase, observarLogin, sair, entrar, usuarioAtual, carregarPer
    00. CONFIGURACAO, ACESSO E ESTADO
    ========================================================================== */
 
-const VERSAO_RDO = '1.4.0';
+const VERSAO_RDO = '1.5.0';
 const NOME_CONTROLE_KZ = 'RDO — Relatório Diário de Obra';
 const LINK_CONTROLE_KZ = 'rdo';            // trecho do link do controle cadastrado no Portal (…/rdo/)
 const MARCA = { logo: 'CTC', titulo: 'RDO — Relatório Diário de Obra' };
@@ -10883,6 +10900,7 @@ const telaEntrada = (() => {
       return;
     }
     estado.perfil = perfilEscolhido;
+    _pvAceitoSessao = true;   // deslizar = aceite
     exigirAceitePrivacidade(() => abrirAplicativo());
   }
 
@@ -10937,6 +10955,11 @@ const telaEntrada = (() => {
     modal.abrir();
   }
 
+  /* Deslizar vale como aceite do Aviso de Privacidade e dos Termos de Uso; quem quiser ler abre pelos links */
+  const elTermos = h('div', { class: 'csd-termos' }, 'Ao deslizar, você aceita o ',
+    h('button', { type: 'button', onClick: () => abrirPrivacidade({ aba: 0 }) }, 'Aviso de Privacidade'), ' e os ',
+    h('button', { type: 'button', onClick: () => abrirPrivacidade({ aba: 1 }) }, 'Termos de Uso'), '.');
+
   const elemento = h('div', { class: 'ctc-landing' },
     h('div', { class: 'ctc-landing__card ctc-landing__card--enxuto rdo-entrada', title: `RDO v${VERSAO_RDO}` },
       h('div', { class: 'ctc-landing__brand' },
@@ -10944,7 +10967,8 @@ const telaEntrada = (() => {
         h('h1', { class: 'ctc-landing__title' }, MARCA.titulo)),
       status,
       caixaAcesso,
-      vagaEntrar));
+      vagaEntrar,
+      elTermos));
   atualizar();
   return {
     mostrar: () => { atualizar(); montarDeslizarEntrar(); document.body.append(elemento); },
