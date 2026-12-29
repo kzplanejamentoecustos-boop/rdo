@@ -12,7 +12,8 @@ marcador = '/* =================================================================
 assert marcador in app
 app = app.replace(marcador, ler('visual-rdo.js').rstrip('\n') + '\n\n\n' + marcador, 1)
 final = base.rstrip('\n') + '\n\n' + app.rstrip('\n') + '\n\n})();\n</script>\n</body>\n</html>\n'
-destino = aqui.parent / f'RDO v{versao}.html'
+# Só o index.html vai para o site. As versões antigas ficam no histórico do git: uma cópia publicada
+# continuaria gravando na mesma base. Os "RDO v*.html" que existem são só redirecionamentos.
+destino = aqui.parent / 'index.html'
 destino.write_text(final, encoding='utf-8', newline='\n')
-(aqui.parent / 'index.html').write_text(final, encoding='utf-8', newline='\n')
-print('gerado:', destino.name, len(final) // 1024, 'KB')
+print('gerado:', destino.name, f'v{versao}', len(final) // 1024, 'KB')
